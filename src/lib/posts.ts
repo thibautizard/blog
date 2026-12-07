@@ -2,34 +2,32 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Post, PostMetadata, PostResume } from "@/types/posts";
 
-const startDir = path.join(process.cwd(), "src", "markdown");
-
 const markdownFileRegex = /\.mdx$/u;
-const markdownDirRegex = /^.*markdown\//u;
 
-export function getAllPosts(dir: string = startDir): PostResume[] {
-  let posts: PostResume[] = [];
-  const dirEntries = fs.readdirSync(dir);
+const isHiddenOrDash = (segment: string) =>
+  segment.startsWith(".") || segment.startsWith("-");
 
-  for (const element of dirEntries) {
-    const elementPath = path.join(dir, element);
-    const isHiddenOrDash = element.startsWith(".") || element.startsWith("-");
-    const isDirectory = fs.statSync(elementPath).isDirectory();
+/* The path must stay a static literal so Turbopack only traces src/markdown
+   instead of the whole project. */
+export function getAllPosts(): PostResume[] {
+  const entries = fs.readdirSync(path.join(process.cwd(), "src", "markdown"), {
+    encoding: "utf8",
+    recursive: true,
+  });
 
-    if (markdownFileRegex.test(element)) {
-      posts.push({
-        path: elementPath.replace(markdownDirRegex, ""),
-        slug: element.replace(markdownFileRegex, ""),
-      });
+  return entries.flatMap((entry) => {
+    const segments = entry.split(path.sep);
+    const fileName = segments.pop() ?? "";
+    if (!markdownFileRegex.test(fileName) || segments.some(isHiddenOrDash)) {
+      return [];
     }
-
-    if (!isHiddenOrDash && isDirectory) {
-      const subPosts = getAllPosts(elementPath);
-      posts = [...posts, ...subPosts];
-    }
-  }
-
-  return posts;
+    return [
+      {
+        path: segments.concat(fileName).join("/"),
+        slug: fileName.replace(markdownFileRegex, ""),
+      },
+    ];
+  });
 }
 
 export function sortPostsByDate(post1: Post, post2: Post): number {
