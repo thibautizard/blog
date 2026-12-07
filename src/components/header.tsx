@@ -6,7 +6,7 @@ import shiba from "public/assets/shiba.svg";
 //----------------------
 export function Header() {
   return (
-    <Link className="flex select-none items-center gap-x-4" href="/posts">
+    <Link className="flex items-center gap-x-4 select-none" href="/posts">
       <ShibaLogo />
       <FrenchDev />
     </Link>
@@ -23,7 +23,7 @@ function ShibaLogo() {
 //----------------------
 function FrenchDev() {
   return (
-    <h1 className="flex select-none items-center gap-3 text-4xl uppercase">
+    <h1 className="flex items-center gap-3 text-4xl uppercase select-none">
       frenchdev
     </h1>
   );

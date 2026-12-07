@@ -1,7 +1,39 @@
 @import "./code-snippet.css";
 
 .post-container {
+  /* 🔤 Text */
+  --color: #201d21;
+  --margin-bottom: 16px;
+  --link-color: #7e22ce;
+  --code-background-color: #fff;
+  --code-color: var(--color);
+  --quote-color: gray;
   position: relative;
+
+  /* 💬 Insert */
+  [data-status="info"] {
+    --insert-foreground: #1d4ed8;
+    --insert-background: #dbeafe;
+    --insert-border: #1d4ed8;
+  }
+
+  [data-status="success"] {
+    --insert-foreground: #16a34a;
+    --insert-background: #dcfce7;
+    --insert-border: #16a34a;
+  }
+
+  [data-status="warning"] {
+    --insert-foreground: #92400e;
+    --insert-background: #fef3c7;
+    --insert-border: #92400e;
+  }
+
+  [data-status="error"] {
+    --insert-foreground: #991b1b;
+    --insert-background: #fee2e2;
+    --insert-border: #991b1b;
+  }
 
   /* 🆎 Title */
   .post-title {
@@ -9,6 +41,7 @@
     font-size: 2rem;
     font-weight: 700;
     line-height: 120%;
+    /* biome-ignore lint/suspicious/useBaseline: progressive enhancement, ignored by unsupported browsers */
     text-wrap: balance;
   }
 
@@ -28,6 +61,7 @@
     font-weight: 400;
     line-height: 1.6;
     color: var(--color);
+    /* biome-ignore lint/suspicious/useBaseline: progressive enhancement, ignored by unsupported browsers */
     text-wrap-style: pretty;
   }
 
@@ -42,7 +76,7 @@
   /* Main article blocks */
   p,
   /* Inserts are emphasized blocks */
-    .insert,
+  .insert,
   ul {
     margin-bottom: var(--margin-bottom);
   }
@@ -175,40 +209,5 @@
       text-decoration-thickness: 1px;
       text-underline-offset: 3px;
     }
-  }
-}
-
-.post-container {
-  /* 🔤 Text */
-  --color: #201d21;
-  --margin-bottom: 16px;
-  --link-color: #7e22ce;
-  --code-background-color: #fff;
-  --code-color: var(--color);
-  --quote-color: gray;
-
-  /* 💬 Insert */
-  [data-status="info"] {
-    --insert-foreground: #1d4ed8;
-    --insert-background: #dbeafe;
-    --insert-border: #1d4ed8;
-  }
-
-  [data-status="success"] {
-    --insert-foreground: #16a34a;
-    --insert-background: #dcfce7;
-    --insert-border: #16a34a;
-  }
-
-  [data-status="warning"] {
-    --insert-foreground: #92400e;
-    --insert-background: #fef3c7;
-    --insert-border: #92400e;
-  }
-
-  [data-status="error"] {
-    --insert-foreground: #991b1b;
-    --insert-background: #fee2e2;
-    --insert-border: #991b1b;
   }
 }

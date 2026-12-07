@@ -2,7 +2,8 @@
 
 import { Check } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { CopyIcon, type CopyIconHandle } from "./copy-icon";
+import type { CopyIconHandle } from "./copy-icon";
+import { CopyIcon } from "./copy-icon";
 
 interface Props {
   code: string;

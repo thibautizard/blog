@@ -17,7 +17,7 @@ export default async function HomePage() {
             ({ slug, metadata: { title, excerpt, date, illustration } }) => (
               <li
                 className={cn(
-                  "border-gray-100 border-b last:border-none",
+                  "border-b border-gray-100 last:border-none",
                   "pb-7 last:pb-0"
                 )}
                 key={slug}
@@ -54,7 +54,7 @@ export default async function HomePage() {
 // 🆎
 function PostTitle({ children }: { children: React.ReactNode }) {
   return (
-    <h3 className="text-pretty font-medium text-[1.65rem] leading-none">
+    <h3 className="text-[1.65rem] leading-none font-medium text-pretty">
       {children}
     </h3>
   );
@@ -72,7 +72,7 @@ function PostDate({
     <time
       className={cn(
         "mt-0.5",
-        "font-regular text-gray-500 text-sm",
+        "font-regular text-sm text-gray-500",
         "empty:hidden",
         "font-gluten"
       )}

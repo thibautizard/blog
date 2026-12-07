@@ -1,6 +1,7 @@
 "use client";
 import "./base-select-facebook.css";
-import Image, { type StaticImageData } from "next/image";
+import type { StaticImageData } from "next/image";
+import Image from "next/image";
 import { cn } from "@/lib/utils";
 import FacebookReactionAngry from "../assets/icons/facebook-reactions/facebook-reaction-angry.png";
 import FacebookReactionHeart from "../assets/icons/facebook-reactions/facebook-reaction-heart.png";

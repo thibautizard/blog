@@ -28,5 +28,28 @@
         "useBlockStatements": "off"
       }
     }
-  }
+  },
+  "overrides": [
+    {
+      "includes": ["src/markdown/new-css-select/assets/**"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "useBaseline": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["package.json"],
+      "assist": {
+        "actions": {
+          "source": {
+            "useSortedKeys": "off",
+            "useSortedPackageJson": "on"
+          }
+        }
+      }
+    }
+  ]
 }

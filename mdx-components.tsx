@@ -1,5 +1,6 @@
 import githubFromCss from "@code-hike/lighter/theme/github-from-css.mjs";
-import { Code, type Extension } from "bright";
+import type { Extension } from "bright";
+import { Code } from "bright";
 import type { MDXComponents } from "mdx/types";
 import CodeBlock from "@/markdown/-components/code-block";
 

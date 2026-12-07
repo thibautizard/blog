@@ -35,10 +35,6 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
-body {
-  font-family: var(--font-space-grotesk);
-}
-
 h1 {
   font-family: var(--font-swanky-and-moo-moo);
 }
@@ -81,6 +77,7 @@ h6 {
     @apply motion-safe:scroll-smooth;
   }
   body {
+    font-family: var(--font-space-grotesk);
     @apply bg-background text-foreground;
   }
 }

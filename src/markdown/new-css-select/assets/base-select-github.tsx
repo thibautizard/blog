@@ -108,7 +108,7 @@ function Option({
         <span
           className={cn(
             "option-title",
-            "font-family font-semibold text-[#1f2328] text-[14px]"
+            "font-family text-[14px] font-semibold text-[#1f2328]"
           )}
         >
           {title}
@@ -118,7 +118,7 @@ function Option({
             "option-description",
             "mt-0.5",
             "whitespace-normal",
-            "font-base text-[#59636e] text-[12px]",
+            "font-base text-[12px] text-[#59636e]",
             "leading-tight"
           )}
         >

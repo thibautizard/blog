@@ -12,7 +12,7 @@ const xmlEntities: Record<string, string> = {
 };
 
 function escapeXml(value: string) {
-  return value.replace(/[<>&'"]/g, (char) => xmlEntities[char] ?? char);
+  return value.replace(/[<>&'"]/gu, (char) => xmlEntities[char] ?? char);
 }
 
 export async function GET() {

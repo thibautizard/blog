@@ -19,7 +19,7 @@ export function GithubProfilePicture() {
       </Tooltip.Trigger>
       <Tooltip.Portal>
         <Tooltip.Positioner sideOffset={10}>
-          <Tooltip.Popup className="rounded-md border border-gray-200 p-2 font-bold font-gluten text-sm shadow">
+          <Tooltip.Popup className="font-gluten rounded-md border border-gray-200 p-2 text-sm font-bold shadow">
             <Tooltip.Arrow className="fill-current" />
             <span>🙆‍♂️ Thibaut Izard</span>
           </Tooltip.Popup>

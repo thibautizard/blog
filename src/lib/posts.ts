@@ -4,8 +4,8 @@ import type { Post, PostMetadata, PostResume } from "@/types/posts";
 
 const startDir = path.join(process.cwd(), "src", "markdown");
 
-const markdownFileRegex = /\.mdx$/;
-const markdownDirRegex = /^.*markdown\//;
+const markdownFileRegex = /\.mdx$/u;
+const markdownDirRegex = /^.*markdown\//u;
 
 export function getAllPosts(dir: string = startDir): PostResume[] {
   let posts: PostResume[] = [];

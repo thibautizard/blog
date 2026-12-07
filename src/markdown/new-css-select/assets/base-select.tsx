@@ -23,8 +23,8 @@ function BaseSelect() {
 
   return (
     <div className="custom-select mx-auto my-10 flex max-w-55 flex-col gap-2">
-      <label className="font-bold text-decoration-underline" htmlFor="select">
-        <span>Un {`${"<select>"}`} customisable </span>
+      <label className="text-decoration-underline font-bold" htmlFor="select">
+        <span>Un {"<select>"} customisable </span>
       </label>
       <select
         className="custom-select rounded-md border border-gray-300 py-1"
