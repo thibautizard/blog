@@ -86,6 +86,7 @@ function Helpers() {
 
 // 🖊️ ============================
 const swankyAndMooMoo = Swanky_and_Moo_Moo({
+  adjustFontFallback: false, // Next.js has no metrics for this font
   fallback: ["cursive"],
   style: "normal",
   subsets: ["latin"],
