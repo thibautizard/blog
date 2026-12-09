@@ -1,13 +1,73 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
-import { Gluten, Space_Grotesk, Swanky_and_Moo_Moo } from "next/font/google";
+import {
+  Anonymous_Pro,
+  Gluten,
+  Space_Grotesk,
+  Swanky_and_Moo_Moo,
+} from "next/font/google";
+import { TailwindLandmark } from "src/components/tailwind-landmark";
 import { site } from "src/lib/site";
 import { cn } from "src/lib/utils";
+import { Footer } from "../components/footer";
 import { Header } from "../components/header";
-
 import "./global.css";
-import { TailwindLandmark } from "src/components/tailwind-landmark";
 
+export default function RootLayout(props: { children: React.ReactNode }) {
+  const { children } = props;
+  return (
+    <Html>
+      <Body>
+        <Header />
+        <main>{children}</main>
+        <FullScreenSeparator />
+        <Footer />
+        <Helpers />
+        <Analytics />
+      </Body>
+    </Html>
+  );
+}
+
+// 📦 ============================
+const LANG = "fr";
+
+function Html({ children }: { children: React.ReactNode }) {
+  return (
+    <html
+      className={cn(fonts, "overflow-x-clip")}
+      data-scroll-behavior="smooth"
+      lang={LANG}
+    >
+      {children}
+    </html>
+  );
+}
+
+// 📦 ============================
+function Body({ children }: { children: React.ReactNode }) {
+  return (
+    <body
+      className={cn(
+        "mx-auto min-h-screen",
+        "w-[90vw] max-w-[72ch]",
+        "flex flex-col gap-y-12 sm:gap-y-18",
+        "py-4 sm:py-8"
+      )}
+    >
+      {children}
+    </body>
+  );
+}
+
+// ― ============================
+function FullScreenSeparator() {
+  return (
+    <div className="relative left-1/2 h-px w-screen -translate-x-1/2 bg-gray-100" />
+  );
+}
+
+// 🔠 ============================
 export const metadata: Metadata = {
   alternates: {
     types: {
@@ -19,41 +79,12 @@ export const metadata: Metadata = {
   title: site.title,
 };
 
-export default function RootLayout(props: { children: React.ReactNode }) {
-  const { children } = props;
-
-  return (
-    <html
-      className={`${spaceGrotesk.variable} ${gluten.variable} ${swankyAndMooMoo.variable}`}
-      data-scroll-behavior="smooth"
-      lang="fr"
-    >
-      <body
-        className={cn(
-          "mx-auto min-h-screen",
-          "w-[90vw] max-w-[72ch]",
-          "space-y-12",
-          "py-4 sm:py-8"
-        )}
-      >
-        <Header />
-        <main>{children}</main>
-
-        {/* 🔧 */}
-        <Helpers />
-        {/* 📊 */}
-        <Analytics />
-      </body>
-    </html>
-  );
-}
-
-/* 🔧 */
+// 🔧 ============================
 function Helpers() {
   return <TailwindLandmark />;
 }
 
-// 🖊️
+// 🖊️ ============================
 const swankyAndMooMoo = Swanky_and_Moo_Moo({
   fallback: ["cursive"],
   style: "normal",
@@ -74,3 +105,11 @@ const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
   weight: ["400", "600"],
 });
+
+const anonymousPro = Anonymous_Pro({
+  subsets: ["latin"],
+  variable: "--font-anonymous-pro",
+  weight: ["400", "700"],
+});
+
+const fonts = `${anonymousPro.variable} ${spaceGrotesk.variable} ${gluten.variable} ${swankyAndMooMoo.variable}`;

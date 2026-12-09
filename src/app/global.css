@@ -7,6 +7,7 @@
   --font-gluten: var(--font-gluten);
   --font-space-grotesk: var(--font-space-grotesk);
   --font-swanky-and-moo-moo: var(--font-swanky-and-moo-moo);
+  --font-mono: var(--font-anonymous-pro), ui-monospace, monospace;
 
   /*  🎨 */
   --color-ring: var(--ring);
