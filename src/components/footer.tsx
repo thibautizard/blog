@@ -1,5 +1,6 @@
 import { cn } from "cn";
 import Image from "next/image";
+import Script from "next/script";
 import shiba from "public/assets/shiba.svg";
 
 export function Footer() {
@@ -7,7 +8,7 @@ export function Footer() {
     <Container>
       <Presentation />
       <Separator />
-      <Copyright />
+      <LastRow />
     </Container>
   );
 }
@@ -20,7 +21,7 @@ function Container({ children }: { children: React.ReactNode }) {
 // 👨‍🦰
 function Presentation() {
   return (
-    <div>
+    <div className="flex flex-wrap items-start justify-between gap-6">
       <div className="max-w-[35ch] space-y-2">
         <a className="flex items-center gap-x-2.5" href="/">
           <ShibaLogo />
@@ -34,6 +35,21 @@ function Presentation() {
   );
 }
 
+// ⭐ https://developers.google.com/search/docs/appearance/favorites
+function GoogleFavoritesButton() {
+  return (
+    <>
+      <Script
+        src="https://news.google.com/swg/js/v1/publisher.js"
+        strategy="afterInteractive"
+      />
+      <div className="zoom-[0.85]">
+        <div data-lang="fr" google-favorites-btn="" />
+      </div>
+    </>
+  );
+}
+
 // 🐕
 function ShibaLogo() {
   return <Image alt="" className="-mt-1.5" preload src={shiba} width={40} />;
@@ -44,13 +60,27 @@ function Separator() {
   return <div className="h-px bg-gray-100" />;
 }
 
+// 📦⬇️
+function LastRow() {
+  return (
+    <div className="text-muted-foreground flex items-baseline justify-between font-mono text-sm">
+      <div>
+        <Copyright />
+      </div>
+      <div className="flex items-center gap-x-4">
+        <RssLink />
+        <GoogleFavoritesButton />
+      </div>
+    </div>
+  );
+}
+
 // ©️
 function Copyright() {
   const year = new Date().getFullYear();
   return (
-    <div className="text-muted-foreground flex items-center justify-between font-mono text-sm">
+    <div className="flex items-center justify-between">
       <span>© {year} FrenchDev</span>
-      <RssLink />
     </div>
   );
 }
