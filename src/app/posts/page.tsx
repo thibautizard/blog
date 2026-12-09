@@ -1,16 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
+import { SlidePagination } from "src/components/ui/slide-pagination";
 import { cn } from "src/lib/utils";
 import { PageFade } from "@/components/page-fade";
 import { formatDateForPost } from "@/lib/dates";
 import { getSortedPostsWithMetadata } from "@/lib/posts";
-
 export default async function HomePage() {
   const postsToDisplay = await getSortedPostsWithMetadata();
 
   return (
     <PageFade>
-      <div>
+      <div className="flex flex-col items-center justify-center gap-y-26">
         {/* 📄📄📄 */}
         <ul className="list-none space-y-7">
           {postsToDisplay.map(
@@ -46,6 +46,8 @@ export default async function HomePage() {
             )
           )}
         </ul>
+        {/* 1️⃣2️⃣...9️⃣ */}
+        <Pagination />
       </div>
     </PageFade>
   );
@@ -100,4 +102,9 @@ function PostIllustration({ illustration }: { illustration?: string }) {
       width={50}
     />
   );
+}
+
+// 🔢
+function Pagination() {
+  return <SlidePagination defaultPage={1} pageCount={1} siblingCount={1} />;
 }
