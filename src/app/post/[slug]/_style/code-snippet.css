@@ -88,6 +88,13 @@
     overflow-x: auto;
     font-size: 0.8rem;
 
+    /* Menlo regardless of --font-mono; <code> needs it too, it has its own UA font */
+    &,
+    code {
+      /* biome-ignore lint/suspicious/useBaseline: exception */
+      font-family: Menlo, ui-monospace, monospace;
+    }
+
     code {
       padding-block: var(--code-padding-block);
       /* Gutter column plus its right border: a background, not a real border, so
