@@ -27,8 +27,9 @@ function Presentation() {
           <ShibaLogo />
           <h3 className="text-2xl">French Dev</h3>
         </a>
-        <p className="text-muted-foreground">
-          Blog technique de Thibaut Izard, développeur fullstack
+        <p className="text-muted-foreground leading-tight">
+          ~ Blog technique de Thibaut Izard, développeur en voie de remplacement
+          et colocataire de 2 shibas <span className="text-xs">🐕🐕</span>
         </p>
       </div>
     </div>
