@@ -1,27 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
 import shiba from "public/assets/shiba.svg";
+import { ContactLink } from "./contact-link";
 
 export function Header() {
   return (
     <Container>
       <LogoLink />
-      <Contact />
+      <ContactLink />
     </Container>
   );
 }
 
 function Container({ children }: { children: React.ReactNode }) {
   return <div className={"flex items-center justify-between"}>{children}</div>;
-}
-
-// 🔗 ===========================
-function Contact() {
-  return (
-    <Link className="font-medium underline underline-offset-2" href="/contact">
-      Contact
-    </Link>
-  );
 }
 
 // 🐕🆎 ===========================

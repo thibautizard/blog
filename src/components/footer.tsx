@@ -2,7 +2,7 @@ import { cn } from "cn";
 import Image from "next/image";
 import Script from "next/script";
 import shiba from "public/assets/shiba.svg";
-
+import { ScrambledText } from "./scrambled-text";
 export function Footer() {
   return (
     <Container>
@@ -25,7 +25,9 @@ function Presentation() {
       <div className="max-w-[35ch] space-y-2">
         <a className="flex items-center gap-x-2.5" href="/">
           <ShibaLogo />
-          <h3 className="text-2xl">French Dev</h3>
+          <h3 className="text-2xl">
+            <ScrambledText>French Dev</ScrambledText>
+          </h3>
         </a>
         <p className="text-muted-foreground leading-tight">
           ~ Blog technique de Thibaut Izard, développeur en voie de remplacement
@@ -81,7 +83,7 @@ function Copyright() {
   const year = new Date().getFullYear();
   return (
     <div className="flex items-center justify-between">
-      <span>© {year} FrenchDev</span>
+      <ScrambledText>© {year} FrenchDev</ScrambledText>
     </div>
   );
 }
