@@ -19,7 +19,7 @@ export default function RootLayout(props: { children: React.ReactNode }) {
     <Html>
       <Body>
         <Header />
-        <main>{children}</main>
+        <Main>{children}</Main>
         <FullScreenSeparator />
         <Footer />
         <Helpers />
@@ -58,6 +58,11 @@ function Body({ children }: { children: React.ReactNode }) {
       {children}
     </body>
   );
+}
+
+// 📦 ============================
+function Main({ children }: { children: React.ReactNode }) {
+  return <main className="grow">{children}</main>;
 }
 
 // ― ============================
@@ -104,7 +109,7 @@ const gluten = Gluten({
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
   variable: "--font-space-grotesk",
-  weight: ["400", "600"],
+  weight: "variable",
 });
 
 const anonymousPro = Anonymous_Pro({
