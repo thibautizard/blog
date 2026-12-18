@@ -6,7 +6,7 @@ export function ContactLink() {
   return (
     <Link href="/contact">
       <ScrambledText
-        className="text-left font-medium underline underline-offset-2"
+        className="text-left font-medium underline underline-offset-2 first-letter:uppercase"
         intervalDurationInMs={75}
       >
         Contact
