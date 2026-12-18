@@ -1,18 +1,14 @@
-"use client";
-import { cn } from "cn";
 import { useEffect, useRef } from "react";
 
 const ALPHABET = "abcdefghijklmnopqrstuvwxyz!@#$%&*?";
 const DEFAULT_INTERVAL_DURATION_IN_MS = 65;
 
-export function ScrambledText({
-  children,
+const WHITE_CHARACTER_REGEX = /\s+/u;
+
+export function useScrambledText({
   intervalDurationInMs = DEFAULT_INTERVAL_DURATION_IN_MS,
-  className,
 }: {
-  children: React.ReactNode;
   intervalDurationInMs?: number;
-  className?: string;
 }) {
   const textRef = useRef<HTMLSpanElement>(null);
 
@@ -23,7 +19,6 @@ export function ScrambledText({
     let intervalId: ReturnType<typeof setInterval> | undefined;
 
     const onHover = () => {
-      // Lock: ignore hovers while an animation is running
       if (intervalId !== undefined) return;
 
       const originalText = text.textContent;
@@ -31,8 +26,8 @@ export function ScrambledText({
       text.textContent = "";
       let iterationCount = 0;
 
-      intervalId = setInterval(() => {
-        text.textContent = originalText.slice(0, iterationCount + 1);
+      const tick = () => {
+        text.textContent = originalText.slice(0, iterationCount);
         iterationCount += 1;
 
         const initialLength = text.textContent.length;
@@ -41,15 +36,27 @@ export function ScrambledText({
           text.textContent.length <
           Math.min(initialLength + 3, originalText.length)
         ) {
-          const randomIndex = Math.floor(Math.random() * ALPHABET.length);
-          text.textContent += ALPHABET.slice(randomIndex, randomIndex + 1);
+          const initialSymbolToReplace = originalText.slice(
+            text.textContent.length,
+            text.textContent.length + 1
+          );
+          if (WHITE_CHARACTER_REGEX.test(initialSymbolToReplace)) {
+            text.textContent += initialSymbolToReplace;
+          } else {
+            const randomIndex = Math.floor(Math.random() * ALPHABET.length);
+            const randomSymbol = ALPHABET.slice(randomIndex, randomIndex + 1);
+            text.textContent += randomSymbol;
+          }
         }
 
-        if (iterationCount === originalText.length) {
+        if (iterationCount === originalText.length + 1) {
           clearInterval(intervalId);
           intervalId = undefined;
         }
-      }, intervalDurationInMs);
+      };
+
+      intervalId = setInterval(tick, intervalDurationInMs);
+      tick();
     };
 
     text.addEventListener("mouseenter", onHover);
@@ -59,9 +66,5 @@ export function ScrambledText({
     };
   }, []);
 
-  return (
-    <span className={cn("inline-block text-nowrap", className)} ref={textRef}>
-      {children}
-    </span>
-  );
+  return { textRef };
 }

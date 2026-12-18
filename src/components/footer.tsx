@@ -26,7 +26,7 @@ function Presentation() {
         <a className="flex items-center gap-x-2.5" href="/">
           <ShibaLogo />
           <h3 className="text-2xl">
-            <ScrambledText>French Dev</ScrambledText>
+            <ScrambledText className="capitalize">French Dev</ScrambledText>
           </h3>
         </a>
         <p className="text-muted-foreground leading-tight">
@@ -82,8 +82,8 @@ function LastRow() {
 function Copyright() {
   const year = new Date().getFullYear();
   return (
-    <div className="flex items-center justify-between">
-      <ScrambledText>© {year} FrenchDev</ScrambledText>
+    <div className="flex items-center justify-between capitalize">
+      <ScrambledText>© {year} French Dev</ScrambledText>
     </div>
   );
 }
